@@ -1,0 +1,173 @@
+/* ייבוא Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* הגדרות בסיסיות לתמיכה ב-RTL */
+@layer base {
+  html {
+    direction: rtl;
+    font-family: "Heebo", "Rubik", system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-950 text-white antialiased;
+    min-height: 100vh;
+  }
+
+  /* גלילה חלקה */
+  * {
+    scroll-behavior: smooth;
+  }
+
+  /* הסרת outline ברירת מחדל והחלפה בעיצוב מותאם */
+  :focus-visible {
+    @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-slate-950;
+  }
+}
+
+/* רכיבים מותאמים אישית */
+@layer components {
+  /* כפתור ראשי */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold text-white
+           bg-gradient-to-r from-blue-600 to-blue-500
+           hover:from-blue-500 hover:to-blue-400
+           active:scale-95
+           transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100
+           shadow-lg shadow-blue-900/30;
+  }
+
+  /* כרטיס */
+  .card {
+    @apply bg-slate-900/80 backdrop-blur-sm
+           border border-slate-700/50
+           rounded-2xl shadow-xl;
+  }
+
+  /* שדה קלט */
+  .input-field {
+    @apply w-full bg-slate-800/60 border border-slate-600/50
+           rounded-xl px-4 py-3 text-white
+           placeholder-slate-400
+           focus:border-blue-500 focus:ring-1 focus:ring-blue-500
+           outline-none transition-all duration-200;
+  }
+
+  /* תווית */
+  .label {
+    @apply text-sm font-medium text-slate-300 mb-2 block;
+  }
+}
+
+/* אנימציות מותאמות */
+@layer utilities {
+  /* אנימציית גל אודיו */
+  .audio-bar {
+    @apply rounded-full bg-current;
+    transform-origin: bottom;
+  }
+
+  .audio-bar:nth-child(1) { animation: audioWave 1.2s ease-in-out infinite; }
+  .audio-bar:nth-child(2) { animation: audioWave 1.2s ease-in-out 0.1s infinite; }
+  .audio-bar:nth-child(3) { animation: audioWave 1.2s ease-in-out 0.2s infinite; }
+  .audio-bar:nth-child(4) { animation: audioWave 1.2s ease-in-out 0.3s infinite; }
+  .audio-bar:nth-child(5) { animation: audioWave 1.2s ease-in-out 0.4s infinite; }
+  .audio-bar:nth-child(6) { animation: audioWave 1.2s ease-in-out 0.2s infinite; }
+  .audio-bar:nth-child(7) { animation: audioWave 1.2s ease-in-out 0.1s infinite; }
+
+  /* רקע מנצנץ למצב טעינה */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+/* הגדרות keyframes */
+@keyframes audioWave {
+  0%, 100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 40px rgba(59, 130, 246, 0.2);
+  }
+}
+
+/* אנימציית הופעה לכרטיסים */
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/* עיצוב סרגל גלילה */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
+}
+
+/* עיצוב נגן אודיו HTML5 */
+audio {
+  @apply w-full rounded-lg;
+  filter: invert(0.1) hue-rotate(180deg);
+}
+
+/* כפתור Tag בעיצוב מיוחד */
+.tag-button {
+  @apply px-3 py-1.5 rounded-lg text-xs font-mono font-medium
+         bg-slate-700/60 text-slate-300
+         border border-slate-600/50
+         hover:bg-slate-600/60 hover:text-white hover:border-slate-500
+         active:scale-95
+         transition-all duration-150 cursor-pointer
+         select-none;
+}
+
+/* טקסטאייה RTL */
+textarea {
+  direction: rtl;
+  text-align: right;
+}
