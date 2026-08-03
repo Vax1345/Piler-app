@@ -316,10 +316,21 @@ export function registerRoutes(_httpServer: Server, app: Express) {
 
           try {
             const response = await ai.models.generateContent({
-              model: "gemini-2.5-flash",
-              contents,
-              config: {
+        model: "gemini-3.5-flash",
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: message + formatAndLengthPrompt }],
+          },
+        ],
+        config: {
+          
                 systemInstruction: DIY_SYSTEM_PROMPT,
+          responseMimeType: "text/plain",
+          tools: [{ googleSearch: {} }],
+        },
+      });
+
                 maxOutputTokens: 300,
                 temperature: 0.5,
                 thinkingConfig: { thinkingBudget: 0 },
